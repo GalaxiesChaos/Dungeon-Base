@@ -15,8 +15,8 @@ import java.util.Optional;
  * at runtime, for example:
  * <pre>{@code
  * AttributeMappings.map(DungeonAttribute.HEALTH, Attributes.MAX_HEALTH);
- * AttributeMappings.map(DungeonAttribute.SPEED, AttributeMapping.scaled(Attributes.MOVEMENT_SPEED, 0.001));
- * AttributeMappings.unmap(DungeonAttribute.LUCK);
+ * AttributeMappings.map(DungeonAttribute.REACH, AttributeMapping.scaled(Attributes.ENTITY_INTERACTION_RANGE, 0.5));
+ * AttributeMappings.unmap(DungeonAttribute.SIZE);
  * }</pre>
  */
 public final class AttributeMappings {

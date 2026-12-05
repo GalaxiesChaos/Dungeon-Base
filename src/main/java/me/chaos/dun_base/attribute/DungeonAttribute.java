@@ -15,23 +15,13 @@ import java.util.Optional;
  * {@link AttributeMappings}.
  */
 public enum DungeonAttribute {
-	// --- mapped onto vanilla attributes ---
 	HEALTH("health", 20.0, AttributeMapping.direct(Attributes.MAX_HEALTH)),
 	DEFENSE("defense", 0.0, AttributeMapping.direct(Attributes.ARMOR)),
 	TOUGHNESS("toughness", 0.0, AttributeMapping.direct(Attributes.ARMOR_TOUGHNESS)),
 	STRENGTH("strength", 1.0, AttributeMapping.direct(Attributes.ATTACK_DAMAGE)),
 	ATTACK_SPEED("attack_speed", 4.0, AttributeMapping.direct(Attributes.ATTACK_SPEED)),
-	// Speed is stored as a percentage (100 = vanilla walk speed 0.1).
-	SPEED("speed", 100.0, AttributeMapping.scaled(Attributes.MOVEMENT_SPEED, 0.001)),
-	KNOCKBACK_RESISTANCE("knockback_resistance", 0.0, AttributeMapping.direct(Attributes.KNOCKBACK_RESISTANCE)),
-	LUCK("luck", 0.0, AttributeMapping.direct(Attributes.LUCK)),
 	REACH("reach", 3.0, AttributeMapping.direct(Attributes.ENTITY_INTERACTION_RANGE)),
-	SIZE("size", 1.0, AttributeMapping.direct(Attributes.SCALE)),
-
-	// --- purely custom (no vanilla equivalent, unmapped by default) ---
-	CRIT_CHANCE("crit_chance", 0.0, null),
-	CRIT_DAMAGE("crit_damage", 50.0, null),
-	MANA("mana", 100.0, null);
+	SIZE("size", 1.0, AttributeMapping.direct(Attributes.SCALE));
 
 	private final String id;
 	private final double defaultValue;
