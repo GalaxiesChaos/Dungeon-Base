@@ -6,6 +6,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 import java.util.Optional;
+import java.util.function.ToDoubleFunction;
 
 /**
  * Helpers to read and write {@link DungeonAttribute}s on entities through their vanilla mapping.
@@ -47,8 +48,9 @@ public final class DungeonAttributes {
 
 	/**
 	 * Adds or replaces a modifier on the mapped vanilla attribute.
-	 * For {@link AttributeModifier.Operation#ADD_VALUE} the amount is converted to vanilla units;
-	 * multiplier operations are unit-less and passed through as-is.
+	 * For {@link AttributeModifier.Operation#ADD_VALUE} the amount is converted to vanilla units
+	 * (exact for linear mappings such as {@code direct}/{@code scaled}; for non-linear custom mappings
+	 * this is only an approximation); multiplier operations are unit-less and passed through as-is.
 	 *
 	 * @param permanent permanent modifiers are saved with the entity, transient ones are not
 	 */
@@ -79,7 +81,7 @@ public final class DungeonAttributes {
 	}
 
 	private static double read(LivingEntity entity, DungeonAttribute attribute,
-							   java.util.function.ToDoubleFunction<AttributeInstance> getter) {
+							   ToDoubleFunction<AttributeInstance> getter) {
 		Optional<AttributeMapping> mapping = attribute.mapping();
 		if (mapping.isEmpty()) return attribute.defaultValue();
 		AttributeInstance instance = entity.getAttribute(mapping.get().target());

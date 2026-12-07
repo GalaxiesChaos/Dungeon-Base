@@ -3,7 +3,8 @@
 	"package": "me.chaos.dun_base.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"ExampleMixin"
+		"LivingEntityDamageMixin",
+		"LivingEntityHealMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
