@@ -31,6 +31,6 @@ public class Identfier {
         if (o == null) return false;
         if (this.getClass() != o.getClass()) return false;
         Identfier OID = (Identfier) o;
-        return this.hashCode() == o.hashCode();
+        return this.Namespace.equals(OID.Namespace) && this.ID.equals(OID.ID);
     }
 }
