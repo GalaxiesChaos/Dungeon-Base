@@ -1,5 +1,7 @@
 package me.chaos.dun_base.Events;
 
+import me.chaos.dun_base.Events.EventDataFolder.EventData;
+
 /**
  * Base class for every event fired through the {@link EventHandler}.
  * <p>
@@ -30,4 +32,6 @@ public abstract class Event {
         }
         this.canceled = cancel;
     }
+
+    public abstract EventData getData();
 }

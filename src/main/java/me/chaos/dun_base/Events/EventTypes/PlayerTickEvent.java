@@ -1,6 +1,8 @@
 package me.chaos.dun_base.Events.EventTypes;
 
 import me.chaos.dun_base.Events.Event;
+import me.chaos.dun_base.Events.EventDataFolder.EventData;
+import me.chaos.dun_base.Events.EventDataFolder.DataTypes.PlayerTickData;
 import net.minecraft.server.level.ServerPlayer;
 
 /**
@@ -21,5 +23,10 @@ public class PlayerTickEvent extends Event {
     @Override
     public boolean isCancelable() {
         return true;
+    }
+
+    @Override
+    public EventData getData() {
+        return new PlayerTickData(player);
     }
 }
