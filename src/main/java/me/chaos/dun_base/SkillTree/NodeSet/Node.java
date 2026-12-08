@@ -1,15 +1,17 @@
 package me.chaos.dun_base.SkillTree.NodeSet;
 
+import me.chaos.dun_base.Identfier;
+
 import java.util.List;
 
 public abstract class Node {
     String Name;
-    String ID;
+    Identfier ID;
     int Cost;
 
     public Node(String Name, String ID, int Cost){
         this.Name = Name;
-        this.ID = ID;
+        this.ID = new Identfier("Node", ID);
         this.Cost = Cost;
     }
 
