@@ -14,7 +14,11 @@ public abstract class Node {
         this.Cost = Cost;
     }
 
-    abstract void onUnlock(ServerPlayer player);
-    abstract void reset(ServerPlayer player);
+    public abstract void onUnlock(ServerPlayer player);
+    public abstract void reset(ServerPlayer player);
+
+    public int getCost(){
+        return Cost;
+    }
 
 }
