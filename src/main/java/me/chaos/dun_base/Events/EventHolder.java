@@ -1,6 +1,6 @@
 package me.chaos.dun_base.Events;
 
-import me.chaos.dun_base.DungeonBase;
+import me.chaos.dun_base.Main;
 import me.chaos.dun_base.Identfier;
 
 import java.util.List;
@@ -81,7 +81,7 @@ public class EventHolder<E extends Event> {
             try {
                 sub.listener().onEvent(event);
             } catch (Exception e) {
-                DungeonBase.LOGGER.error("Listener for event {} threw an exception", id, e);
+                Main.LOGGER.error("Listener for event {} threw an exception", id, e);
             }
         }
         return event;

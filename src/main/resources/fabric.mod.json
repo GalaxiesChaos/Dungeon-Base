@@ -16,7 +16,7 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"me.chaos.dun_base.DungeonBase"
+          "me.chaos.dun_base.Main"
 		],
 		"client": [
 			"me.chaos.dun_base.client.DungeonBaseClient"

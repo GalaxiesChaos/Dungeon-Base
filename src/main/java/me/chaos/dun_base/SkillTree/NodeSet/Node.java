@@ -1,8 +1,7 @@
 package me.chaos.dun_base.SkillTree.NodeSet;
 
 import me.chaos.dun_base.Identfier;
-
-import java.util.List;
+import net.minecraft.server.level.ServerPlayer;
 
 public abstract class Node {
     String Name;
@@ -14,5 +13,8 @@ public abstract class Node {
         this.ID = new Identfier("Node", ID);
         this.Cost = Cost;
     }
+
+    abstract void onUnlock(ServerPlayer player);
+    abstract void reset(ServerPlayer player);
 
 }

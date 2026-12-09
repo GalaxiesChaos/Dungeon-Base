@@ -11,10 +11,6 @@ public class Identfier {
         Hash = 31 * ID.hashCode() + 1129 * namespace.hashCode();
     }
 
-    public Identfier getID(){
-        return this;
-    }
-
     @Override
     public String toString(){
         return Namespace + "_" + ID;
