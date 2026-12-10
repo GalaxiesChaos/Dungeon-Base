@@ -1,5 +1,6 @@
 package me.chaos.dun_base.SkillTree.TreeNodes;
 
+import me.chaos.dun_base.GenericDungeonExeption;
 import me.chaos.dun_base.PlayerDataFolder.PlayerData;
 import me.chaos.dun_base.SkillTree.NodeSet.Node;
 import net.minecraft.server.level.ServerPlayer;
@@ -14,12 +15,14 @@ public class BaseNode extends TreeNode{
     @Override
     void TryUnlock(Player player) {
         PlayerData data = player.getAttached(PlayerData.PLAYERDATA_Attachment);
-        if (data == null) return;
+        if (data == null) throw new GenericDungeonExeption("PlayerData for Player: " + player.getName() + "is Null",
+                "An unexpected Error Occured", player);
 
         if (node.getCost() <= data.getSkillPoints()){
             setUnlocked(true);
             node.onUnlock((ServerPlayer) player);
         }
+            else throw new GenericDungeonExeption("Error 0", "You don't have enough Skillpoints", player);
     }
 
     @Override
